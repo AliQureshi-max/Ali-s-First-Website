@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ali's Profile & Physics Insight</title>
+<style>
+  /* Reset */
+  * {
+    margin: 0; padding: 0; box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #232526, #1f4037);
+    color: #f0f0f0;
+    line-height: 1.6;
+    padding: 25px;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: rgba(20, 30, 20, 0.9);
+    padding: 35px 50px;
+    border-radius: 15px;
+    box-shadow: 0 0 25px rgba(34, 139, 34, 0.6);
+    transition: box-shadow 0.3s ease;
+  }
+  .container:hover {
+    box-shadow: 0 0 35px rgba(50, 205, 50, 0.8);
+  }
+
+  h1, h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: 800;
+    text-shadow: 0 0 8px #7FFF00;
+  }
+
+  h1 {
+    font-size: 3.5rem;
+    color: #a4de02;
+  }
+
+  h2 {
+    font-size: 2.2rem;
+    margin-top: 40px;
+    color: #b7eb95;
+  }
+
+  p {
+    font-size: 1.15rem;
+    margin-bottom: 22px;
+    text-align: justify;
+    letter-spacing: 0.02em;
+    text-shadow: 0 0 3px rgba(0,0,0,0.4);
+  }
+
+  .info-section {
+    margin-bottom: 50px;
+  }
+
+  .highlight {
+    color: #d9f99d;
+    font-weight: 700;
+    font-style: italic;
+  }
+
+  ul {
+    margin-left: 25px;
+    list-style-type: square;
+    color: #c9f7a9;
+    line-height: 1.8;
+  }
+
+  /* Button */
+  .toggle-btn {
+    display: block;
+    width: 200px;
+    margin: 0 auto 40px auto;
+    padding: 12px 25px;
+    background: #a4de02;
+    color: #1f4037;
+    font-weight: 900;
+    font-size: 1.05rem;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0 6px 10px rgba(164, 222, 2, 0.6);
+    transition: background 0.3s ease, transform 0.2s ease;
+  }
+
+  .toggle-btn:hover {
+    background: #b7eb95;
+    transform: scale(1.05);
+  }
+
+  /* Extra info panel */
+  .extra-info {
+    display: none;
+    background: #264d00;
+    padding: 22px 30px;
+    border-radius: 15px;
+    box-shadow: inset 0 0 12px #73d13d;
+    animation: fadeIn 0.4s ease forwards;
+  }
+
+  @keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+  }
+</style>
+</head>
+<body>
+
+<div class="container" role="main" aria-label="Ali's Profile and Physics Information">
+  <h1>Ali's Profile</h1>
+
+  <section class="info-section" aria-labelledby="about-me">
+    <h2 id="about-me">About Me</h2>
+    <p>Hello! I am Ali, a passionate learner focused on developing new skills like MS Word, PowerPoint, and exploring programming and web development. I enjoy diving deep into complex topics and enjoy finding practical uses for my knowledge.</p>
+  </section>
+
+  <section class="info-section" aria-labelledby="physics-importance">
+    <h2 id="physics-importance">Why Physics is Important in Our Daily Life</h2>
+    <p>Physics helps us understand the world around us. From the way light travels to how electricity powers our homes, physics explains the fundamental principles behind everyday phenomena.</p>
+    <p class="highlight">Without physics, there would be no smartphones, vehicles, or even electricity!</p>
+  </section>
+
+  <button class="toggle-btn" aria-expanded="false" aria-controls="extra-info" id="toggleBtn">Show Einstein's Theories</button>
+
+  <section class="extra-info" id="extra-info" aria-live="polite" aria-hidden="true">
+    <h2>Einstein’s Key Theories</h2>
+    <ul>
+      <li><strong>Theory of Special Relativity (1905):</strong> Explains how time and space are linked for objects moving at constant speeds close to light. It introduced the famous equation <em>E=mc²</em>.</li>
+      <li><strong>Theory of General Relativity (1915):</strong> Describes gravity not as a force but as a curvature of spacetime caused by mass and energy.</li>
+      <li><strong>Photoelectric Effect:</strong> Demonstrated that light can behave both as a particle and a wave, which helped develop quantum physics.</li>
+    </ul>
+  </section>
+
+</div>
+
+<script>
+  const toggleBtn = document.getElementById('toggleBtn');
+  const extraInfo = document.getElementById('extra-info');
+
+  toggleBtn.addEventListener('click', () => {
+    const isVisible = extraInfo.style.display === 'block';
+
+    if (isVisible) {
+      extraInfo.style.display = 'none';
+      toggleBtn.textContent = "Show Einstein's Theories";
+      toggleBtn.setAttribute('aria-expanded', 'false');
+      extraInfo.setAttribute('aria-hidden', 'true');
+    } else {
+      extraInfo.style.display = 'block';
+      toggleBtn.textContent = "Hide Einstein's Theories";
+      toggleBtn.setAttribute('aria-expanded', 'true');
+      extraInfo.setAttribute('aria-hidden', 'false');
+    }
+  });
+</script>
+
+</body>
+</html>
